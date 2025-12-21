@@ -26,6 +26,5 @@ class Controller extends GetxController {
     }
   }
 
-
-  
+  var currentIndex = 0.obs;
 }

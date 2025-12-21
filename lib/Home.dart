@@ -19,6 +19,111 @@ class Home extends StatelessWidget {
 
   final Controller controller = Get.put(Controller());
 
+  Widget _getBody(int index) {
+    switch (index) {
+      case 0:
+        return _home();
+      case 1:
+        return const Health();
+      case 2:
+        return const Emergency();
+      case 3:
+        return const Profile();
+      default:
+        return _home();
+    }
+  }
+
+  Widget _home() {
+    return Padding(
+      padding: const EdgeInsets.all(50),
+      child: Center(
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: CustomTextField(
+                    controller: controller.HeightController,
+                    labelText: "Height in cm",
+                  ),
+                ),
+                const SizedBox(
+                  width: 18,
+                ),
+                Expanded(
+                  child: CustomTextField(
+                    controller: controller.WeightController,
+                    labelText: "Weight in kg",
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 100,
+            ),
+            Obx(() => Text(controller.bmi.value == 0
+                ? "Enter valid Value"
+                : "Your BMI is : ${controller.bmi.value.toStringAsFixed(2)}")),
+            const SizedBox(
+              height: 50,
+            ),
+            ElevatedButton(
+              
+                onPressed: () {
+                  controller.calculate();
+                },
+                child: const Text("Calculate")),
+            const SizedBox(height: 50),
+            
+            Obx(() {
+              if (controller.bmi.value < 15 && controller.bmi.value > 0) {
+                return const Text("Very Severely Underweight",
+                    style:
+                        TextStyle(fontSize: 20, backgroundColor: Colors.red));
+              } else if (controller.bmi.value >= 15 &&
+                  controller.bmi.value <= 16) {
+                return const Text("Severely UnderWeight",
+                    style:
+                        TextStyle(fontSize: 20, backgroundColor: Colors.red));
+              } else if (controller.bmi.value < 16 &&
+                  controller.bmi.value > 18.5) {
+                return const Text("UnderWeight",
+                    style: TextStyle(
+                        fontSize: 20, backgroundColor: Colors.redAccent));
+              } else if (controller.bmi.value < 18.5 &&
+                  controller.bmi.value < 25) {
+                return const Text(
+                  "Normal(HEALTHY WEIGHT)",
+                  style: TextStyle(fontSize: 20, backgroundColor: Colors.cyan),
+                );
+              } else if (controller.bmi.value > 25 &&
+                  controller.bmi.value < 30) {
+                return const Text("Overweight",
+                    style: TextStyle(
+                        fontSize: 20, backgroundColor: Colors.redAccent));
+              } else if (controller.bmi.value > 30 &&
+                  controller.bmi.value < 35) {
+                return const Text("Moderately Obese",
+                    style: TextStyle(
+                        fontSize: 20, backgroundColor: Colors.redAccent));
+              } else if (controller.bmi.value > 35 &&
+                  controller.bmi.value < 40) {
+                return const Text("Severely Obese",
+                    style:
+                        TextStyle(fontSize: 20, backgroundColor: Colors.red));
+              } else {
+                return const Text("Very Severely Obese",
+                    style:
+                        TextStyle(fontSize: 20, backgroundColor: Colors.red));
+              }
+            })
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,94 +131,11 @@ class Home extends StatelessWidget {
         backgroundColor: Colors.cyan,
         title: const Center(child: Text("BMI Calculator")),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(50),
-        child: Center(
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: CustomTextField(
-                      controller: controller.HeightController,
-                      labelText: "Height in cm",
-                    ),
-                  ),
-                  const SizedBox(
-                    width: 18,
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      controller: controller.WeightController,
-                      labelText: "Weight in kg",
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 100,
-              ),
-              Obx(() => Text(controller.bmi.value == 0
-                  ? "Enter valid Value"
-                  : "Your BMI is : ${controller.bmi.value.toStringAsFixed(2)}")),
-              const SizedBox(
-                height: 50,
-              ),
-              ElevatedButton(
-                  onPressed: () {
-                    controller.calculate();
-                  },
-                  child: const Text("Calculate")),
-              const SizedBox(height: 50),
-              Obx(() {
-                if (controller.bmi.value < 15 && controller.bmi.value > 0) {
-                  return const Text("Very Severely Underweight",
-                      style:
-                          TextStyle(fontSize: 20, backgroundColor: Colors.red));
-                } else if (controller.bmi.value >= 15 &&
-                    controller.bmi.value <= 16) {
-                  return const Text("Severely UnderWeight",
-                      style:
-                          TextStyle(fontSize: 20, backgroundColor: Colors.red));
-                } else if (controller.bmi.value < 16 &&
-                    controller.bmi.value > 18.5) {
-                  return const Text("UnderWeight",
-                      style: TextStyle(
-                          fontSize: 20, backgroundColor: Colors.redAccent));
-                } else if (controller.bmi.value < 18.5 &&
-                    controller.bmi.value < 25) {
-                  return const Text(
-                    "Normal(HEALTHY WEIGHT)",
-                    style:
-                        TextStyle(fontSize: 20, backgroundColor: Colors.cyan),
-                  );
-                } else if (controller.bmi.value > 25 &&
-                    controller.bmi.value < 30) {
-                  return const Text("Overweight",
-                      style: TextStyle(
-                          fontSize: 20, backgroundColor: Colors.redAccent));
-                } else if (controller.bmi.value > 30 &&
-                    controller.bmi.value < 35) {
-                  return const Text("Moderately Obese",
-                      style: TextStyle(
-                          fontSize: 20, backgroundColor: Colors.redAccent));
-                } else if (controller.bmi.value > 35 &&
-                    controller.bmi.value < 40) {
-                  return const Text("Severely Obese",
-                      style:
-                          TextStyle(fontSize: 20, backgroundColor: Colors.red));
-                } else {
-                  return const Text("Very Severely Obese",
-                      style:
-                          TextStyle(fontSize: 20, backgroundColor: Colors.red));
-                }
-              })
-            ],
-          ),
-        ),
-      ),
+      body: Obx(() => _getBody(controller.currentIndex.value)),
       bottomNavigationBar: CurvedNavigationBar(
-        index: 0,
+        animationDuration: const Duration(milliseconds: 300),
+        index: controller.currentIndex.value,
+        height: 65,
         items: const [
           CurvedNavigationBarItem(
             child: Icon(Icons.home),
@@ -122,22 +144,13 @@ class Home extends StatelessWidget {
           CurvedNavigationBarItem(
             child: Icon(Icons.health_and_safety),
             label: "Health",
-
           ),
           CurvedNavigationBarItem(
               child: Icon(Icons.emergency), label: "Emergency"),
           CurvedNavigationBarItem(child: Icon(Icons.person), label: "Profile"),
         ],
         onTap: (index) {
-          if (index == 0) {
-            // Already on Home screen, do nothing
-          } else if (index == 1) {
-            Get.to(() => const Health());
-          } else if (index == 2) {
-            Get.to(() => const Emergency());
-          } else if (index == 3) {
-            Get.to(() => const Profile());
-          }
+          controller.currentIndex.value = index;
         },
       ),
     );
