@@ -25,4 +25,7 @@ class Controller extends GetxController {
       bmi.value = 0;
     }
   }
+
+
+  
 }

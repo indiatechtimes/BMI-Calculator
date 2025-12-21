@@ -4,6 +4,11 @@ import 'package:get/get.dart';
 import 'package:bmi/widgets/TextField.dart';
 //import 'package:get/get_state_manager/get_state_manager.dart';
 //import 'package:bmi/controller.dart';
+import 'package:curved_labeled_navigation_bar/curved_navigation_bar.dart';
+import 'package:curved_labeled_navigation_bar/curved_navigation_bar_item.dart';
+import 'package:bmi/Screens/Emergency.dart';
+import 'package:bmi/Screens/Health.dart';
+import 'package:bmi/Screens/Profile.dart';
 
 // ignore: must_be_immutable
 class Home extends StatelessWidget {
@@ -18,11 +23,9 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        
         backgroundColor: Colors.cyan,
         title: const Center(child: Text("BMI Calculator")),
       ),
-      
       body: Padding(
         padding: const EdgeInsets.all(50),
         child: Center(
@@ -108,6 +111,34 @@ class Home extends StatelessWidget {
             ],
           ),
         ),
+      ),
+      bottomNavigationBar: CurvedNavigationBar(
+        index: 0,
+        items: const [
+          CurvedNavigationBarItem(
+            child: Icon(Icons.home),
+            label: "Home",
+          ),
+          CurvedNavigationBarItem(
+            child: Icon(Icons.health_and_safety),
+            label: "Health",
+
+          ),
+          CurvedNavigationBarItem(
+              child: Icon(Icons.emergency), label: "Emergency"),
+          CurvedNavigationBarItem(child: Icon(Icons.person), label: "Profile"),
+        ],
+        onTap: (index) {
+          if (index == 0) {
+            // Already on Home screen, do nothing
+          } else if (index == 1) {
+            Get.to(() => const Health());
+          } else if (index == 2) {
+            Get.to(() => const Emergency());
+          } else if (index == 3) {
+            Get.to(() => const Profile());
+          }
+        },
       ),
     );
   }
