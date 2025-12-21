@@ -19,6 +19,8 @@ class CustomTextField extends StatelessWidget {
     return TextField(
       controller: controller,
       //obscureText: obscureText,
+      keyboardType: const TextInputType.numberWithOptions(),
+
       decoration: InputDecoration(
         labelText: labelText,
         //prefixIcon: Icon(icon),
