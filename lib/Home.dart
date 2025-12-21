@@ -18,9 +18,11 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        
         backgroundColor: Colors.cyan,
         title: const Center(child: Text("BMI Calculator")),
       ),
+      
       body: Padding(
         padding: const EdgeInsets.all(50),
         child: Center(
