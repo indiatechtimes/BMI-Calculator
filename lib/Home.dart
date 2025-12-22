@@ -49,7 +49,8 @@ class Home extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(
-                  width: 18,
+                  //width: 18,
+                  child: Icon(Icons.health_and_safety),
                 ),
                 Expanded(
                   child: CustomTextField(
@@ -62,20 +63,25 @@ class Home extends StatelessWidget {
             const SizedBox(
               height: 100,
             ),
-            Obx(() => Text(controller.bmi.value == 0
-                ? "Enter valid Value"
-                : "Your BMI is : ${controller.bmi.value.toStringAsFixed(2)}")),
+            Obx(() => Text(
+                  controller.bmi.value == 0
+                      ? "Enter valid Value"
+                      : "Your BMI is : ${controller.bmi.value.toStringAsFixed(2)}",
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                )),
             const SizedBox(
               height: 50,
+              child: Icon(Icons.health_and_safety),
             ),
             ElevatedButton(
-              
                 onPressed: () {
                   controller.calculate();
                 },
-                child: const Text("Calculate")),
+                child: const Text(
+                  "Calculate",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                )),
             const SizedBox(height: 50),
-            
             Obx(() {
               if (controller.bmi.value < 15 && controller.bmi.value > 0) {
                 return const Text("Very Severely Underweight",

@@ -1,4 +1,5 @@
-import 'package:bmi/Home.dart';
+//import 'package:bmi/Home.dart';
+import 'package:bmi/Screens/splashScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 
@@ -11,11 +12,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      
+    return const GetMaterialApp(
       title: 'BMI',
       debugShowCheckedModeBanner: false,
-      home: Home(),
+      home: splashScreen(),
     );
   }
 }
